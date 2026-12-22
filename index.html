@@ -1185,6 +1185,7 @@ button {
 @media (max-width: 680px) { .admin-meta { flex: 1 1 calc(100% - 80px); } }
 
 @media (max-width: 680px) { #artGrid .sticker-card:has(img[data-edit="sticker9"]) { grid-column: 1 / -1; height: 260px; } }
+.game-modal-box .game-hint { color: rgba(243,242,255,.75); }
 </style>
 </head>
 <body>
@@ -1954,6 +1955,8 @@ applyOverrides();
   const ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
   const sprite = new Image();
+  const bgImg = new Image();
+  bgImg.src = "img/23.jpg";
 
   const spells = [
     { name: "Offensive Magic「Zoltraak」", hp: 380, fire(t) {
@@ -2108,6 +2111,8 @@ applyOverrides();
   }
 
   function glowCircle(x, y, r, color) {
+    ctx.fillStyle = "rgba(8,6,28,.55)";
+    ctx.beginPath(); ctx.arc(x, y, r * 1.8 + 1.5, 0, 6.283); ctx.fill();
     ctx.fillStyle = color; ctx.globalAlpha = .45;
     ctx.beginPath(); ctx.arc(x, y, r * 1.8, 0, 6.283); ctx.fill();
     ctx.globalAlpha = 1;
@@ -2120,6 +2125,12 @@ applyOverrides();
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, "#0b0a2a"); g.addColorStop(1, "#1d1442");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (bgImg.complete && bgImg.naturalWidth) {
+      const k = Math.max(W / bgImg.naturalWidth, H / bgImg.naturalHeight);
+      const bw = bgImg.naturalWidth * k, bh = bgImg.naturalHeight * k;
+      ctx.drawImage(bgImg, (W - bw) / 2, (H - bh) / 2, bw, bh);
+      ctx.fillStyle = "rgba(10,8,35,.42)"; ctx.fillRect(0, 0, W, H);
+    }
     ctx.fillStyle = "#ffffff";
     stars.forEach(s => { ctx.globalAlpha = s.s / 2; ctx.fillRect(s.x, s.y, s.s, s.s * 2); });
     ctx.globalAlpha = 1;
