@@ -1183,6 +1183,8 @@ button {
 .admin-del { background: #b8446b; color: #fff; }
 .admin-list { min-height: 0; flex: 1; }
 @media (max-width: 680px) { .admin-meta { flex: 1 1 calc(100% - 80px); } }
+
+@media (max-width: 680px) { #artGrid .sticker-card:has(img[data-edit="sticker9"]) { grid-column: 1 / -1; height: 260px; } }
 </style>
 </head>
 <body>
@@ -1301,6 +1303,15 @@ button {
         </div>
         <div class="sticker-card art" onclick="openArt(this)">
           <img src="img/18.jpg" alt="Frieren sketch" style="object-position:50% 35%" data-edit="sticker5" data-label="Art Work 6" data-group="Art Work">
+        </div>
+        <div class="sticker-card art" onclick="openArt(this)">
+          <img src="img/20.jpg" alt="Frieren relaxing with snacks" style="object-position:50% 40%" data-edit="sticker7" data-label="Art Work 8" data-group="Art Work">
+        </div>
+        <div class="sticker-card art" onclick="openArt(this)">
+          <img src="img/21.jpg" alt="Frieren holding an HTML and CSS book" style="object-position:50% 30%" data-edit="sticker8" data-label="Art Work 9" data-group="Art Work">
+        </div>
+        <div class="sticker-card art" onclick="openArt(this)">
+          <img src="img/22.jpg" alt="Frieren plush wearing a cap" style="object-position:50% 40%" data-edit="sticker9" data-label="Art Work 10" data-group="Art Work">
         </div>
         <div class="sticker-card art wide" onclick="openArt(this)">
           <img src="img/19.jpg" alt="Frieren painting with her staff" style="object-position:50% 35%" data-edit="sticker6" data-label="Art Work 7" data-group="Art Work">
